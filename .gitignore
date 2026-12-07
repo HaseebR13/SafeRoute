@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# C# / .NET
+bin/
+obj/
+.vs/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
