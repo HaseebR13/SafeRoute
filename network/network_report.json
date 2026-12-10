@@ -1,0 +1,97 @@
+{
+  "source": "Seeded discrete-event simulation",
+  "scenarios": [
+    {
+      "name": "Normal traffic",
+      "code": "nominal",
+      "trials": 10,
+      "sent": 2010,
+      "delivered": 2008,
+      "lossPct": 0.1,
+      "meanMs": 46.42,
+      "p95Ms": 62.42,
+      "priorityMeanMs": 48.76,
+      "priorityP95Ms": 63.2,
+      "kbps": 38.29,
+      "hops": 2.92,
+      "recoveryMs": null,
+      "recoveryP95Ms": null,
+      "messages": {
+        "Dispatch": 240,
+        "RouteUpdate": 340,
+        "Telemetry": 998,
+        "CapacityUpdate": 170,
+        "ACK": 260
+      }
+    },
+    {
+      "name": "High telemetry load",
+      "code": "load",
+      "trials": 10,
+      "sent": 20973,
+      "delivered": 15743,
+      "lossPct": 24.94,
+      "meanMs": 281.59,
+      "p95Ms": 357.14,
+      "priorityMeanMs": 264.96,
+      "priorityP95Ms": 361.48,
+      "kbps": 301.52,
+      "hops": 2.99,
+      "recoveryMs": null,
+      "recoveryP95Ms": null,
+      "messages": {
+        "Dispatch": 115,
+        "RouteUpdate": 184,
+        "Telemetry": 15139,
+        "CapacityUpdate": 169,
+        "ACK": 136
+      }
+    },
+    {
+      "name": "Roadside unit failure",
+      "code": "failure",
+      "trials": 10,
+      "sent": 2010,
+      "delivered": 2008,
+      "lossPct": 0.1,
+      "meanMs": 56.47,
+      "p95Ms": 86.79,
+      "priorityMeanMs": 59.75,
+      "priorityP95Ms": 87.62,
+      "kbps": 38.32,
+      "hops": 3.37,
+      "recoveryMs": 97.93,
+      "recoveryP95Ms": 116.91,
+      "messages": {
+        "Dispatch": 240,
+        "RouteUpdate": 339,
+        "Telemetry": 999,
+        "CapacityUpdate": 170,
+        "ACK": 260
+      }
+    },
+    {
+      "name": "Vehicle relay",
+      "code": "mesh",
+      "trials": 10,
+      "sent": 2010,
+      "delivered": 2008,
+      "lossPct": 0.1,
+      "meanMs": 66.4,
+      "p95Ms": 89.13,
+      "priorityMeanMs": 70.62,
+      "priorityP95Ms": 89.65,
+      "kbps": 38.3,
+      "hops": 3.83,
+      "recoveryMs": null,
+      "recoveryP95Ms": null,
+      "messages": {
+        "Dispatch": 240,
+        "RouteUpdate": 338,
+        "Telemetry": 1000,
+        "CapacityUpdate": 170,
+        "ACK": 260
+      }
+    }
+  ]
+}

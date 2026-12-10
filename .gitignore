@@ -15,3 +15,13 @@ node_modules/
 
 # OS
 .DS_Store
+
+**/bin/
+**/obj/
+.vs/
+.env
+*.user
+**/App_Data/
+**/node_modules/
+**/__pycache__/
+.work/

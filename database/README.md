@@ -1,11 +1,3 @@
-﻿# Database
+# Database
 
-MySQL schema and seed data.
-
-**Technologies:** MySQL
-
-**Contents:**
-- `schema/` : table definitions (users, emergencies, ambulances, hospitals, traffic records, route results)
-- `seed/` : sample or simulated data for testing
-
-Use synthetic data only. Do not commit passwords or real personal data.
+The local demo uses SQLite by default and offers a MySQL profile. `schema/001_schema.sql` defines the shared tables. `storage.py` is the database worker and `first_start.py` checks for the initial administrator. The API initializes simulated resources in `backend/City.cs`. See [setup](../docs/SETUP.md).

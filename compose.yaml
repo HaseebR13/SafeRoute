@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${SAFEROUTE_MYSQL_DATABASE:-saferoute}
+      MYSQL_USER: ${SAFEROUTE_MYSQL_USER:-saferoute}
+      MYSQL_PASSWORD: ${SAFEROUTE_MYSQL_PASSWORD:?Set a project database password}
+      MYSQL_ROOT_PASSWORD: ${SAFEROUTE_MYSQL_ROOT_PASSWORD:?Set a separate root password}
+    ports:
+      - "127.0.0.1:${SAFEROUTE_MYSQL_PORT:-3306}:3306"
+    volumes:
+      - saferoute_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  saferoute_mysql:

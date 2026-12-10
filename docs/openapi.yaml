@@ -1,0 +1,1928 @@
+openapi: 3.1.0
+info:
+  title: SafeRoute API
+  version: '1.0'
+  description: 'Use the cookie returned by sign-in and send X-SafeRoute-Request: 1 on POST requests. In this SQLite
+    run the case followed the sequence below. Obtain a fresh preview token and current case revision for a new run.
+
+
+    - Dispatcher — POST /api/incidents {"node": "incident", "kind": "Road collision", "severity": 4, "actionKey":
+    "example-register"} → Registered
+
+    - Dispatcher — GET /api/incidents/SR-0001/plan → AMB-01 to H-02
+
+    - Dispatcher — POST /api/incidents/SR-0001/confirm {"revision": 1, "token": "4B0F22324A152BCC3CEA9242B9D0EE85CAE7F120D99FD8827405F185AEE21C79",
+    "actionKey": "example-confirm"} → Assigned
+
+    - Hospital — POST /api/incidents/SR-0001/decision {"decision": "Accept", "revision": 2} → Accepted
+
+    - Driver — POST /api/incidents/SR-0001/state {"state": "EnRoute", "revision": 3} → EnRoute
+
+    - Driver — POST /api/incidents/SR-0001/state {"state": "AtScene", "revision": 4} → AtScene
+
+    - Driver — POST /api/incidents/SR-0001/state {"state": "Transporting", "revision": 5} → Transporting
+
+    - Driver — POST /api/incidents/SR-0001/state {"state": "HospitalArrived", "revision": 6} → HospitalArrived
+
+    - Dispatcher — POST /api/incidents/SR-0001/state {"state": "Closed", "revision": 7} → Closed
+
+    '
+servers:
+- url: http://127.0.0.1:5080
+security:
+- session: []
+paths:
+  /health:
+    get:
+      summary: Application health
+      description: Public.
+      parameters: []
+      responses:
+        '200':
+          description: Application health
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+      security: []
+  /api:
+    get:
+      summary: Application identity
+      description: Public.
+      parameters: []
+      responses:
+        '200':
+          description: Application identity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Identity'
+      security: []
+  /api/auth/login:
+    post:
+      summary: Start a session
+      description: Public.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Start a session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountView'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '429':
+          $ref: '#/components/responses/E429'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+  /api/auth/logout:
+    post:
+      summary: End the session
+      description: Signed-in account. Returned records follow the account role.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '204':
+          description: End the session
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+  /api/auth/me:
+    get:
+      summary: Read the session account
+      description: Signed-in account. Returned records follow the account role.
+      parameters: []
+      responses:
+        '200':
+          description: Read the session account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountView'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/board:
+    get:
+      summary: Load the operational board
+      description: Signed-in account. Returned records follow the account role.
+      parameters: []
+      responses:
+        '200':
+          description: Load the operational board
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Board'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/map:
+    get:
+      summary: Load sites and directed roads
+      description: Signed-in account. Returned records follow the account role.
+      parameters: []
+      responses:
+        '200':
+          description: Load sites and directed roads
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CityMap'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/incidents:
+    post:
+      summary: Register an incident
+      description: Dispatcher or administrator.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Register an incident
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseFile'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterInput'
+  /api/incidents/{id}/plan:
+    get:
+      summary: Preview both route legs
+      description: Dispatcher or administrator.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: unitId
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: hospitalId
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Preview both route legs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Selection'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+  /api/incidents/{id}/confirm:
+    post:
+      summary: Commit the reviewed reservation
+      description: Dispatcher or administrator.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Commit the reviewed reservation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseFile'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmInput'
+  /api/incidents/{id}/dispatches:
+    get:
+      summary: Read confirmed route snapshots
+      description: Dispatcher or administrator.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Read confirmed route snapshots
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DecisionLog'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+  /api/incidents/{id}/state:
+    post:
+      summary: Advance, cancel or close the case
+      description: Linked driver for journey milestones. Dispatch control for closure or cancellation.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Advance, cancel or close the case
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseFile'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeState'
+  /api/incidents/{id}/decision:
+    post:
+      summary: Accept or decline the arrival
+      description: Linked hospital.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Accept or decline the arrival
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Decision'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionInput'
+  /api/hospitals/{id}/capacity:
+    post:
+      summary: Update free beds and ER status
+      description: Administrator or linked hospital.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Update free beds and ER status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CapacityInput'
+  /api/driver/position:
+    post:
+      summary: Report the current node
+      description: Linked driver.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Report the current node
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Position'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PositionInput'
+  /api/roads:
+    post:
+      summary: Change a directed road closure
+      description: Dispatcher or administrator. A linked driver may block a segment on the assigned route.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Change a directed road closure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoadChange'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoadChange'
+  /api/demo:
+    get:
+      summary: Read simulation resources
+      description: Dispatcher or administrator.
+      parameters: []
+      responses:
+        '200':
+          description: Read simulation resources
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Demo'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/routes:
+    get:
+      summary: Calculate a single path
+      description: Dispatcher or administrator.
+      parameters:
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: algorithm
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Calculate a single path
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteResult'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/recommendations:
+    get:
+      summary: Read routing-core recommendation
+      description: Dispatcher or administrator.
+      parameters:
+      - name: incidentNode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: algorithm
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Read routing-core recommendation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/chat:
+    get:
+      summary: Read conversation history
+      description: Dispatcher or administrator.
+      parameters: []
+      responses:
+        '200':
+          description: Read conversation history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChatLine'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+    post:
+      summary: Send a message
+      description: Dispatcher or administrator.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Send a message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatReply'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatInput'
+  /api/chat/{id}/confirm:
+    post:
+      summary: Confirm a chat proposal
+      description: Dispatcher or administrator.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Confirm a chat proposal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatReply'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /api/chat/{id}/cancel:
+    post:
+      summary: Cancel a chat proposal
+      description: Dispatcher or administrator.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Cancel a chat proposal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatReply'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+  /api/analytics:
+    get:
+      summary: Read evaluation, network measurements and available series
+      description: Dispatcher or administrator.
+      parameters: []
+      responses:
+        '200':
+          description: Read evaluation, network measurements and available series
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analytics'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/analytics/dispatch-replay:
+    get:
+      summary: Compare three dispatch policies on an isolated fleet snapshot
+      description: Dispatcher or administrator. Response times include queue time. Unserved calls are counted separately.
+      parameters:
+      - name: scenario
+        in: query
+        required: true
+        schema: {type: string, enum: [quiet, burst]}
+      responses:
+        '200':
+          description: Shared scenario and weights, with median, p90, queue counts and per-call decisions for each policy.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  scenario: {type: string}
+                  samples: {type: integer}
+                  threshold: {type: number}
+                  results: {type: array, items: {type: object}}
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/analytics/interval:
+    get:
+      summary: Query an inclusive observation interval
+      description: Dispatcher or administrator.
+      parameters:
+      - name: series
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: first
+        in: query
+        required: true
+        schema:
+          type: integer
+      - name: last
+        in: query
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Query an inclusive observation interval
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Interval'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/analytics/benchmark:
+    get:
+      summary: Compare generated-graph search timings
+      description: Dispatcher or administrator.
+      parameters:
+      - name: size
+        in: query
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Compare generated-graph search timings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bench'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/reports/incidents.csv:
+    get:
+      summary: Export incident history
+      description: Dispatcher or administrator.
+      parameters: []
+      responses:
+        '200':
+          description: Export incident history
+          content:
+            text/csv:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/audit:
+    get:
+      summary: Read recent activity
+      description: Dispatcher or administrator.
+      parameters: []
+      responses:
+        '200':
+          description: Read recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Audit'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+  /api/admin/graph:
+    post:
+      summary: Apply incremental graph edits
+      description: Administrator.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Apply incremental graph edits
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Counts'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MapPatch'
+  /api/admin/users:
+    get:
+      summary: List accounts
+      description: Administrator.
+      parameters: []
+      responses:
+        '200':
+          description: List accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AccountView'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+    post:
+      summary: Create an account
+      description: Administrator.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Create an account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountView'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewAccount'
+  /api/admin/users/{name}:
+    post:
+      summary: Edit an account
+      description: Administrator.
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Edit an account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountView'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditAccount'
+  /api/admin/model:
+    post:
+      summary: Set the road-speed model
+      description: Administrator.
+      parameters:
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Set the road-speed model
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelApplied'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelInput'
+  /api/admin/resources/{kind}:
+    post:
+      summary: Create a unit or hospital
+      description: Administrator.
+      parameters:
+      - name: kind
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - units
+          - hospitals
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Create a unit or hospital
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourceInput'
+  /api/admin/units/{id}/availability:
+    post:
+      summary: Set unit availability
+      description: Administrator.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-SafeRoute-Request
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - '1'
+      responses:
+        '200':
+          description: Set unit availability
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AvailabilityInput'
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: SafeRoute.Session
+  schemas:
+    MapPatch:
+      type: object
+      properties:
+        sites:
+          anyOf:
+          - type: array
+            items:
+              $ref: '#/components/schemas/Site'
+          - type: 'null'
+        roads:
+          anyOf:
+          - type: array
+            items:
+              $ref: '#/components/schemas/Street'
+          - type: 'null'
+    AccountView:
+      type: object
+      properties:
+        username:
+          type: string
+        role:
+          type: string
+        resourceId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        active:
+          type: boolean
+        revision:
+          type: integer
+    Credentials:
+      type: object
+      properties:
+        username:
+          anyOf:
+          - type: string
+          - type: 'null'
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - username
+      - password
+    NewAccount:
+      type: object
+      properties:
+        username:
+          anyOf:
+          - type: string
+          - type: 'null'
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+        role:
+          anyOf:
+          - type: string
+          - type: 'null'
+        resourceId:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - username
+      - password
+      - role
+    EditAccount:
+      type: object
+      properties:
+        role:
+          type: string
+        active:
+          type: boolean
+        resourceId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+        revision:
+          type: integer
+      required:
+      - role
+      - active
+      - revision
+    Site:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+    Street:
+      type: object
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        lengthKm:
+          type: number
+        speedKph:
+          type: number
+        blocked:
+          type: boolean
+    Unit:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        node:
+          type: string
+        available:
+          type: boolean
+        seen:
+          type: string
+    Facility:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        node:
+          type: string
+        beds:
+          type: integer
+        er:
+          type: boolean
+        updated:
+          type: string
+    CityMap:
+      type: object
+      properties:
+        sites:
+          type: array
+          items:
+            $ref: '#/components/schemas/Site'
+        roads:
+          type: array
+          items:
+            $ref: '#/components/schemas/Street'
+    ChatInput:
+      type: object
+      properties:
+        text:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - text
+    ChatReply:
+      type: object
+      properties:
+        kind:
+          type: string
+        text:
+          type: string
+        at:
+          type: string
+        proposalId:
+          anyOf:
+          - type: string
+          - type: 'null'
+    RegisterInput:
+      type: object
+      properties:
+        node:
+          anyOf:
+          - type: string
+          - type: 'null'
+        kind:
+          anyOf:
+          - type: string
+          - type: 'null'
+        severity:
+          type: integer
+          minimum: 1
+          maximum: 5
+        actionKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - node
+      - kind
+      - severity
+      - actionKey
+      example:
+        node: incident
+        kind: Road collision
+        severity: 4
+        actionKey: example-register
+    ConfirmInput:
+      type: object
+      properties:
+        token:
+          anyOf:
+          - type: string
+          - type: 'null'
+        actionKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        unitId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        hospitalId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+        revision:
+          type: integer
+      required:
+      - token
+      - revision
+      - actionKey
+      example:
+        revision: 1
+        token: 4B0F22324A152BCC3CEA9242B9D0EE85CAE7F120D99FD8827405F185AEE21C79
+        actionKey: example-confirm
+    ChangeState:
+      type: object
+      properties:
+        state:
+          anyOf:
+          - type: string
+          - type: 'null'
+        revision:
+          type: integer
+      required:
+      - state
+      - revision
+    DecisionInput:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - Accept
+          - Reject
+        revision:
+          type: integer
+      required:
+      - decision
+      - revision
+    CapacityInput:
+      type: object
+      properties:
+        beds:
+          type: integer
+          minimum: 0
+          maximum: 1000
+        er:
+          type: boolean
+        updated:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - beds
+      - er
+      - updated
+    PositionInput:
+      type: object
+      properties:
+        node:
+          type: string
+      required:
+      - node
+    ResourceInput:
+      type: object
+      properties:
+        label:
+          type: string
+        node:
+          type: string
+        beds:
+          type: integer
+        er:
+          type: boolean
+      required:
+      - label
+      - node
+    RoadChange:
+      type: object
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        blocked:
+          type: boolean
+      required:
+      - from
+      - to
+      - blocked
+    ModelInput:
+      type: object
+      properties:
+        model:
+          type: string
+          enum:
+          - static
+          - baseline
+          - forest
+      required:
+      - model
+    AvailabilityInput:
+      type: object
+      properties:
+        available:
+          type: boolean
+      required:
+      - available
+    Journey:
+      type: object
+      properties:
+        toPatient:
+          $ref: '#/components/schemas/RouteResult'
+        toHospital:
+          $ref: '#/components/schemas/RouteResult'
+    Selection:
+      type: object
+      properties:
+        coverage:
+          type: [object, 'null']
+          description: Fleet coverage preview for a registered incident.
+          properties:
+            before: {type: integer}
+            after: {type: integer}
+            total: {type: integer}
+            thresholdMinutes: {type: number}
+            lostSites: {type: array, items: {type: string}}
+        status:
+          type: string
+        message:
+          type: string
+        unitId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        hospitalId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        availableBeds:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        dijkstra:
+          anyOf:
+          - $ref: '#/components/schemas/Journey'
+          - type: 'null'
+        astar:
+          anyOf:
+          - $ref: '#/components/schemas/Journey'
+          - type: 'null'
+        weightSource:
+          type: string
+        asOf:
+          type: string
+        token:
+          anyOf:
+          - type: string
+          - type: 'null'
+    CaseFile:
+      type: object
+      properties:
+        id:
+          type: string
+        node:
+          type: string
+        kind:
+          type: string
+        severity:
+          type: integer
+        state:
+          type: string
+        unitId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        hospitalId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        decision:
+          type: string
+        created:
+          type: string
+        updated:
+          type: string
+        assigned:
+          anyOf:
+          - type: string
+          - type: 'null'
+        atScene:
+          anyOf:
+          - type: string
+          - type: 'null'
+        revision:
+          type: integer
+        route:
+          anyOf:
+          - $ref: '#/components/schemas/Selection'
+          - type: 'null'
+        active:
+          type: boolean
+      required:
+      - id
+      - node
+      - kind
+      - state
+      - revision
+    Ambulance:
+      type: object
+      properties:
+        id:
+          type: string
+        nodeId:
+          type: string
+        available:
+          type: boolean
+    Hospital:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        nodeId:
+          type: string
+        availableBeds:
+          type: integer
+        erOpen:
+          type: boolean
+    Recommendation:
+      type: object
+      properties:
+        status:
+          type: string
+        ambulanceId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        hospitalId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        toPatient:
+          anyOf:
+          - $ref: '#/components/schemas/RouteResult'
+          - type: 'null'
+        toHospital:
+          anyOf:
+          - $ref: '#/components/schemas/RouteResult'
+          - type: 'null'
+        explanation:
+          type: string
+    RoadNode:
+      type: object
+      properties:
+        id:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+    RouteResult:
+      type: object
+      properties:
+        reachable:
+          type: boolean
+        path:
+          type: array
+          items:
+            type: string
+        minutes:
+          anyOf:
+          - type: number
+          - type: 'null'
+        nodesExpanded:
+          type: integer
+        elapsedMs:
+          type: number
+        algorithm:
+          type: string
+    Audit:
+      type: object
+      properties:
+        time:
+          type: string
+        actor:
+          type: string
+        topic:
+          type: string
+        reference:
+          type: string
+        detail:
+          type: string
+    DecisionLog:
+      type: object
+      properties:
+        confirmed:
+          type: string
+        actor:
+          type: string
+        reason:
+          type: string
+        plan:
+          $ref: '#/components/schemas/Selection'
+    HospitalNotice:
+      type: object
+      properties:
+        id:
+          type: string
+        severity:
+          type: integer
+        state:
+          type: string
+        decision:
+          type: string
+        revision:
+          type: integer
+        updated:
+          type: string
+        etaMinutes:
+          anyOf:
+          - type: number
+          - type: 'null'
+      required:
+      - id
+      - etaMinutes
+      - state
+      - revision
+    ChatLine:
+      type: object
+      properties:
+        sender:
+          type: string
+        text:
+          type: string
+        at:
+          type: string
+        kind:
+          type: string
+        proposalId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        proposalStatus:
+          anyOf:
+          - type: string
+          - type: 'null'
+        expiresAt:
+          anyOf:
+          - type: string
+          - type: 'null'
+    Interval:
+      type: object
+      properties:
+        series:
+          type: string
+        first:
+          type: integer
+        last:
+          type: integer
+        start:
+          type: string
+        end:
+          type: string
+        samples:
+          type: integer
+        averageKph:
+          type: number
+        source:
+          type: string
+    Timing:
+      type: object
+      properties:
+        algorithm:
+          type: string
+        nodes:
+          type: integer
+        minutes:
+          type: number
+        medianMs:
+          type: number
+        p95Ms:
+          type: number
+    Bench:
+      type: object
+      properties:
+        size:
+          type: integer
+        edges:
+          type: integer
+        runs:
+          type: integer
+        from:
+          type: string
+        to:
+          type: string
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Timing'
+    Board:
+      type: object
+      properties:
+        now:
+          type: string
+        database:
+          type: string
+        weightSource:
+          type: string
+        weightTime:
+          type: string
+        model:
+          type: string
+        graphRevision:
+          type: string
+        units:
+          type: array
+          items:
+            $ref: '#/components/schemas/Unit'
+        hospitals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Facility'
+        incidents:
+          type: array
+          items:
+            oneOf:
+            - $ref: '#/components/schemas/CaseFile'
+            - $ref: '#/components/schemas/HospitalNotice'
+        queue:
+          type: array
+          items:
+            type: string
+        kinds:
+          type: array
+          items:
+            type: string
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/Audit'
+    Identity:
+      type: object
+      properties:
+        project:
+          type: string
+        dataSource:
+          type: string
+        version:
+          type: string
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+        application:
+          type: string
+    Id:
+      type: object
+      properties:
+        id:
+          type: string
+    Decision:
+      type: object
+      properties:
+        id:
+          type: string
+        decision:
+          type: string
+    Position:
+      type: object
+      properties:
+        node:
+          type: string
+    Counts:
+      type: object
+      properties:
+        sites:
+          type: integer
+        roads:
+          type: integer
+    ModelApplied:
+      type: object
+      properties:
+        model:
+          type: string
+        source:
+          type: string
+    Demo:
+      type: object
+      properties:
+        source:
+          type: string
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoadNode'
+        edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/Street'
+        ambulances:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ambulance'
+        hospitals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hospital'
+    Analytics:
+      type: object
+      properties:
+        evaluation:
+          type: object
+          properties:
+            version:
+              type: string
+            source:
+              type: string
+            engine:
+              type: string
+            train:
+              type: integer
+            test:
+              type: integer
+            split:
+              type: string
+            start:
+              type: string
+            end:
+              type: string
+            metrics:
+              type: object
+              properties:
+                baseline:
+                  type: object
+                  properties:
+                    mae:
+                      type: number
+                    rmse:
+                      type: number
+                    r2:
+                      type: number
+                forest:
+                  type: object
+                  properties:
+                    mae:
+                      type: number
+                    rmse:
+                      type: number
+                    r2:
+                      type: number
+        network:
+          type: object
+          properties:
+            source:
+              type: string
+            scenarios:
+              type: array
+              items:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  code:
+                    type: string
+                  trials:
+                    type: integer
+                  sent:
+                    type: integer
+                  delivered:
+                    type: integer
+                  lossPct:
+                    type: number
+                  meanMs:
+                    type: number
+                  p95Ms:
+                    type: number
+                  priorityMeanMs:
+                    type: number
+                  priorityP95Ms:
+                    type: number
+                  kbps:
+                    type: number
+                  hops:
+                    type: number
+                  recoveryMs:
+                    anyOf:
+                    - type: number
+                    - type: 'null'
+                  recoveryP95Ms:
+                    anyOf:
+                    - type: number
+                    - type: 'null'
+                  messages:
+                    type: object
+                    properties:
+                      Dispatch:
+                        type: integer
+                      RouteUpdate:
+                        type: integer
+                      Telemetry:
+                        type: integer
+                      CapacityUpdate:
+                        type: integer
+                      ACK:
+                        type: integer
+        series:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+              start:
+                type: string
+              end:
+                type: string
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+  responses:
+    E400:
+      description: Invalid input or missing request header.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E401:
+      description: Session required or invalid credentials.
+    E403:
+      description: Role or linked resource does not permit this action.
+    E404:
+      description: Record not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E409:
+      description: State changed or a conflicting assignment exists. Review the latest record.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E429:
+      description: Sign-in rate limit reached.

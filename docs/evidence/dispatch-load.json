@@ -1,0 +1,52 @@
+{
+  "verified_utc": "2026-11-20T10:54:25+00:00",
+  "platform": "Windows",
+  "database": "SQLite",
+  "model": "static",
+  "fixture_seed": 2026,
+  "api_processes": 2,
+  "dispatcher_sessions": 8,
+  "incidents": 100,
+  "ambulances": 50,
+  "hospitals": 20,
+  "assigned": 50,
+  "queued": 50,
+  "initial_beds": 77,
+  "remaining_beds": 27,
+  "shared_unit_race": [
+    200,
+    409
+  ],
+  "last_bed_race": [
+    200,
+    409
+  ],
+  "workload_seconds": 4.48,
+  "latency": {
+    "Register HTTP 200": {
+      "requests": 100,
+      "median_ms": 29.0,
+      "p95_ms": 57.13
+    },
+    "Preview HTTP 200": {
+      "requests": 82,
+      "median_ms": 63.49,
+      "p95_ms": 240.56
+    },
+    "Confirm HTTP 200": {
+      "requests": 50,
+      "median_ms": 135.76,
+      "p95_ms": 285.27
+    },
+    "Confirm HTTP 409": {
+      "requests": 32,
+      "median_ms": 96.39,
+      "p95_ms": 287.8
+    },
+    "Preview (fleet exhausted) HTTP 200": {
+      "requests": 50,
+      "median_ms": 16.12,
+      "p95_ms": 38.61
+    }
+  }
+}

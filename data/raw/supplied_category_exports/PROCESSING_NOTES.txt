@@ -1,0 +1,7 @@
+Source: user-provided data.zip; no mock data generated.
+Category CSVs preserve source fields; source_file and record_id are added for traceability. CSV headers are standardized to lowercase snake_case where applicable.
+Exact duplicate rows removed in the traffic source tables. Distinct source extracts and geographic representations are retained rather than merged by approximate IDs.
+Dates are retained in source representation to avoid corrupting epoch-millisecond fields; date normalization should be applied only after confirming units and semantics.
+Limitations: healthsites_osm_2019.parquet is catalogued in Reference_Metadata but not decoded because no Parquet engine is installed. GraphML, GeoPackage, and OSM files are inventoried; equivalent road CSV extracts are included, but graph-specific zone attributes and full OSM element topology remain in original source assets. PDF pages with no extractable text have notes; OCR not performed. PNG is inventoried, not embedded.
+
+Correction: UUID-named CSV was classified as Healthcare_Facilities based on its field schema. Road_Network_Edges was rebuilt from all 393,246 source rows after an interrupted first export. Traffic rows were deduplicated across the two identical traffic extracts.

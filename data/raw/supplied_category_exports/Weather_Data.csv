@@ -1,0 +1,2 @@
+﻿record_id,source_file,latitude,longitude,generationtime_ms,utc_offset_seconds,timezone,timezone_abbreviation,elevation,current_weather_units,current_time,current_interval,current_temperature,current_windspeed,current_winddirection,current_is_day,current_weathercode
+WEA-00001,data/data-202612711201.json,31.528997,74.38995,0.09202957153320312,0,GMT,GMT,220,"{'time': 'iso8601', 'interval': 'seconds', 'temperature': '°C', 'windspeed': 'km/h', 'winddirection': '°', 'is_day': '', 'weathercode': 'wmo code'}",2026-12-07T06:15,900,17,3.5,309,1,3

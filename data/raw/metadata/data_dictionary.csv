@@ -1,0 +1,15 @@
+name,type,description,nullable,constraints
+name,string,Facility name,TRUE,
+facility_type,string,Normalised facility type (healthcare tag; falls back to amenity),TRUE,"Example: hospital, clinic, doctors, pharmacy, dentist"
+amenity,string,Raw OpenStreetMap amenity tag,TRUE,
+speciality,string,Medical speciality if tagged,TRUE,
+operator,string,Operating organisation,TRUE,
+operator_type,string,Operator type if tagged,TRUE,"Example: public, private"
+beds,string,Number of beds if tagged,TRUE,
+emergency,string,Emergency services availability if tagged,TRUE,
+address,string,Full address if tagged,TRUE,
+operational_status,string,Operational status if tagged,TRUE,
+longitude,number,Longitude in WGS84 decimal degrees,TRUE,Min: 60; Max: 78
+latitude,number,Latitude in WGS84 decimal degrees,TRUE,Min: 23; Max: 38
+osm_id,string,OpenStreetMap object identifier,FALSE,
+source,string,Original tagging source if recorded,TRUE,

@@ -1,0 +1,300 @@
+osm_type,osm_id,name,amenity,emergency,lat,lng
+node,4387287290,Chohan Clinic,doctors,,31.542741,74.327058
+node,5334281221,Al-Nasar,hospital,,31.474864,74.303033
+node,5255279607,Surgimed Hospital Lahore,hospital,true,31.538094,74.351274
+node,5259654964,Cavalry Hospital Lahore,hospital,,31.501934,74.36307
+node,4387273191,Farooq Hospital,hospital,,31.46539,74.235773
+node,5267413985,Mian Meer Welfair Hospital,hospital,,31.548434,74.357159
+node,5255424739,Ghurki Hospital,hospital,,31.590005,74.502063
+node,4916641152,Fazal Din,pharmacy,,31.483231,74.298454
+node,5251896790,Clinix Pharmacy (Defence Branch),pharmacy,,31.483626,74.407555
+node,3228646369,Fauji Foundation Hospital,hospital,,31.500104,74.394924
+node,1715928613,,pharmacy,,31.466112,74.316153
+node,4424914194,Services Hospital,hospital,,31.539394,74.334096
+node,1366525560,Combined Military Hospital,hospital,,31.540665,74.372582
+node,5259837119,Defence National Hospital,hospital,,31.554236,74.357313
+node,5259747063,Ayesha Hospital,hospital,true,31.494956,74.392824
+node,4912291864,Dawakhana Hakeem Suleman,pharmacy,,31.588608,74.306327
+node,5255673575,Al Razi Healthcare,hospital,,31.51797,74.292523
+node,1534280398,,doctors,,31.522,74.290422
+node,5255279616,Shehnaz Hospital,hospital,,31.57695,74.381312
+node,4916641149,Times Hospital,hospital,,31.48373,74.299378
+node,4517354900,Chaudhary Medical Store,pharmacy,,31.565129,74.380907
+node,271105745,DHA Medical Center Phase III,hospital,true,31.476734,74.371498
+node,5259747067,Muhammadi Hospital,hospital,,31.571091,74.29811
+node,4912575641,Dr.Rafee Clinic,clinic,,31.598562,74.315979
+node,5259747070,Al Noor Hospital,hospital,,31.5038,74.265379
+node,5255673576,Bari Clinic & Hospital,hospital,true,31.502177,74.344827
+node,5255461650,Saira Memorial Hospital,hospital,,31.481215,74.312232
+node,5741578396,Dr. Altaf Cheema,clinic,,31.499356,74.320338
+node,5803609953,Fazal Din Dispensing Pharmacy,pharmacy,,31.464343,74.274852
+node,4407652589,Suraya Azeem Hospital,hospital,,31.553446,74.30575
+node,5255578919,Jamila Fareedi Hospital,hospital,,31.466617,74.294216
+node,4368999098,sugar dispensary,hospital,,31.561996,74.382373
+node,4408920493,PUNJAB PHARMACY COUNCIL,pharmacy,,31.523045,74.284796
+node,5253925864,Dental Hub Lahore,hospital,,31.4881,74.326069
+node,5259747059,Fazal Cardiac Hospital,hospital,,31.508778,74.345803
+node,5255424738,Rasheed Hospital,hospital,,31.488699,74.380243
+node,5255643554,Liaqat Hospital,hospital,,31.444176,74.277819
+node,5259747065,Pearl International Hospital,hospital,,31.476463,74.244167
+node,5741652521,Dr. Asif Rana,clinic,,31.510299,74.328087
+node,4945573322,Baloch Hospital,hospital,,31.551678,74.362567
+node,4433919982,Shaukat Khanum Memorial Cancer Hospital & Research Center,hospital,,31.448502,74.271436
+node,5259958805,Makhdoom Memorial Hospital,hospital,,31.455625,74.365962
+node,563684371,United Christian Hospital,hospital,true,31.508682,74.340491
+node,2401515324,Lady Aitchison Hospital,hospital,,31.573546,74.315461
+node,4691717697,Fazal children & Gynaecologist clinic,hospital,,31.574553,74.425967
+node,4945573324,Rehmat Homeopathic Pharmacy,pharmacy,,31.55166,74.362668
+node,4327628393,Government Dispenser,clinic,,31.56645,74.386679
+node,4763503521,PKLI HOSPITAL,hospital,,31.4557,74.462189
+node,5267380338,Momena Medical Physiotherapy Center,,,31.549664,74.355647
+node,5255673578,Hina Hospital,hospital,true,31.585321,74.387459
+node,4910219636,Clinix Pharmacy,pharmacy,,31.615785,74.290468
+node,4421288390,Ali Hospital,hospital,,31.624341,74.280294
+node,4368956101,Minhaj Clinic,doctors,,31.561757,74.382389
+node,4916785709,Ehsan Mumtaz Hospital,hospital,,31.474817,74.301636
+node,5254181763,Akram Complex Hospital,hospital,,31.53345,74.343651
+node,4920146648,AAA Pharmacy,pharmacy,,31.482898,74.340869
+node,3940035722,"Basical Health Unit, Dograi Kalan, Lahore",hospital,false,31.592687,74.49972
+node,4916641153,Khawaja Brothers Pharmacy,pharmacy,,31.482821,74.29772
+node,4916250316,Aziz Son's Pharma Plus,pharmacy,,31.482049,74.330264
+node,5844819917,Neurology Department,hospital,,31.570232,74.317368
+node,3199397501,Akhtar Saeed Trust Teaching Hospital,hospital,,31.444529,74.212752
+node,5032063027,Naseem Bashir hospital,clinic,,31.583706,74.402609
+node,5255562365,National Hospital and Medical Center,hospital,,31.586984,74.337034
+node,4916786439,Clinix,pharmacy,,31.468004,74.307458
+node,5213730433,Zia Hospital,hospital,,31.436172,74.35572
+node,4238855195,Nobel Hospital,hospital,,31.523805,74.317722
+node,4406333889,Farouque Hospital,hospital,,31.512653,74.299737
+node,5258588232,shaukat khanam,clinic,,31.447942,74.269399
+node,5253925862,Ammar Medical Complex,hospital,,31.535033,74.343032
+node,5259747064,Ali Hospital,hospital,,31.571742,74.381112
+node,5273680544,Hafeez Eye Centre,clinic,,31.472893,74.25348
+node,4438658189,Al-Shaad medical center,clinic,,31.583385,74.403633
+node,5684856922,National Eye Center,doctors,,31.561629,74.299744
+node,4406321890,Ghani hospital,hospital,,31.56187,74.30216
+node,3356330684,Naseer Hospital,hospital,,31.50644,74.315027
+node,4910585806,Ravi Medical Store,pharmacy,,31.617567,74.283151
+node,5254181760,Omar Hospital,hospital,,31.537085,74.338056
+node,5259837117,Ishaq Haroon Hospital,hospital,,31.553712,74.298141
+node,303564484,Punjab Institute of Cardiology,hospital,,31.538179,74.335634
+node,1357561220,Iqra Medical Complex,hospital,,31.467895,74.305573
+node,4666716091,Hussain Memorial Hospital,hospital,,31.536088,74.290613
+node,5259838826,Amina Medical Complex,hospital,,31.535353,74.328617
+node,5253925865,Fatima Memorial Hospital,hospital,,31.53562,74.327981
+node,4295683022,Nobel Hospital,hospital,,31.523779,74.31763
+node,4916785718,Clapp Hospital,hospital,,31.472823,74.302867
+node,6190484086,Raheem medical hal,doctors,,31.619671,74.278326
+node,5255279611,Race View Maternity Hospital,hospital,,31.542244,74.333665
+node,5263454896,Asim Pets Clinic,hospital,,31.488382,74.325413
+node,5255677465,Jinnah Hospital Lahore,hospital,,31.484431,74.297333
+node,5255578920,Khushnood Hospital,hospital,true,31.522859,74.275946
+node,526681507,PU Health Center,hospital,,31.502479,74.311622
+node,5255562363,Hameed Latif Hospital Misri Shah Branch,hospital,,31.585546,74.337822
+node,5260103791,Pakistan Society for Rehabilitation of The Disabled,hospital,,31.528909,74.322554
+node,4416293591,moon medical store,clinic,,31.622086,74.281631
+node,5260103781,Ariba Gynae Clinic,hospital,,31.551358,74.360966
+node,5255424743,Khairun Nisa Hospital,hospital,,31.474188,74.306422
+node,5510293924,Moon Pharmacy,pharmacy,,31.444038,74.277901
+node,5163148223,Zhong Ba Hospital,hospital,,31.458574,74.276468
+node,4402012889,Haq hospital,hospital,,31.561855,74.2965
+node,4405409100,Dr Khalil's clinic,clinic,,31.562957,74.28662
+node,5254181752,Salma Sarfraz Hospital,hospital,,31.511715,74.305833
+node,5260103789,Mufaza Tul Hayat Hospital,hospital,,31.424896,74.33783
+node,1357553198,Saadan Hospital,hospital,true,31.469851,74.299272
+node,4912291870,Zakariya Hospital,hospital,,31.587545,74.305852
+node,5259958801,Ghaziabad Government Hospital Lahore,hospital,,31.560743,74.389409
+node,5259958810,Mumtaz Bakhtawar Memorial Hospital,hospital,,31.494428,74.279092
+node,5255461649,Chinese Heart & General Hospital (CHGH),hospital,,31.548493,74.315981
+node,5255562362,Niazi Hospital,hospital,,31.469327,74.2994
+node,4945573323,Bismillah Pharmacy,pharmacy,,31.551666,74.362634
+node,5259593880,Mian Muhammad Nawaz Sharif Hospital,hospital,true,31.584591,74.326987
+node,5255673574,Amanat Eye Hospital,hospital,,31.518321,74.340407
+node,5259747068,Gondal Hospital,hospital,,31.502808,74.268207
+node,4122590191,Surgical Unit 1 HO Room,hospital,,31.555245,74.321904
+node,4170132589,Doctor,doctors,,31.564936,74.380854
+node,4481666591,Mansoora Hospital Multan Road,clinic,,31.491902,74.264297
+node,5259654965,Chughtais Lahore Lab,clinic,,31.501822,74.363145
+node,4912291866,Clinix,pharmacy,,31.58801,74.306388
+node,5254181758,Children Hospital,hospital,,31.479627,74.343126
+node,4107300389,Advanced Medical Centre,clinic,,31.540731,74.33008
+node,2431251332,Zahid Health Home,hospital,,31.562432,74.43301
+node,2576284993,Servaid,pharmacy,,31.469609,74.273138
+node,5259654961,Hameeda Memorial Hospital,hospital,,31.408203,74.260268
+node,5254181765,Hijaz Hospital Lahore,hospital,,31.515312,74.345647
+node,3940059891,"Basic Health Unit (BHU), Chappa, Lahore",hospital,,31.566015,74.520835
+node,4910219640,Tayyaba Pharmacy,pharmacy,,31.614495,74.29063
+node,5255279612,Masood Hospital,hospital,true,31.505254,74.330576
+node,5259958802,Wazir Hospital,hospital,,31.442659,74.295795
+node,4916785691,First Medical,clinic,,31.477164,74.3014
+node,5255279604,Medicare Hospital,hospital,true,31.513193,74.327633
+node,5255461643,Ramzan Ali Syed Memorial Hospital,hospital,,31.558298,74.317223
+node,5259747069,Hussain Clinic,clinic,,31.502451,74.267987
+node,6282770086,Raheem medical store,doctors,,31.619671,74.278506
+node,5260182540,Rabia Welfare Hospital,hospital,,31.589899,74.328733
+node,5255461642,Kazi Hospital,hospital,true,31.5586,74.317421
+node,5254181750,Inmol Cancer Hospital Oncologists,hospital,,31.50882,74.305812
+node,2576286068,Green Pharmacy,pharmacy,,31.469636,74.273206
+node,5259747062,Hospital Hudson Silva Lions Eye Hospital,hospital,true,31.522935,74.344399
+node,5255461651,National Medical Centre,hospital,true,31.480911,74.310796
+node,4381296603,Wapda Hospital,hospital,,31.523824,74.322809
+node,5259838821,PrimeCare Medical Complex,hospital,,31.614987,74.269561
+node,4151573895,Hameed Latif,hospital,,31.512479,74.328471
+node,4295663436,Mushtaq Medical Store,pharmacy,,31.519398,74.319679
+node,5255745910,Samanabad Hospital,hospital,true,31.541016,74.302419
+node,5253925863,Cavalry Hospital Lahore,hospital,,31.501896,74.362633
+node,5255279613,Zainab Memorial Hospital,hospital,,31.504124,74.329527
+node,4728023191,Latif Hospital Johar Town,hospital,,31.469522,74.298302
+node,5741578395,Dr. Zahid Hussain,clinic,,31.50319,74.323924
+node,4916640114,D Watson Chemist,pharmacy,,31.500671,74.320043
+node,5331450184,RANA Pharmacy,pharmacy,,31.541957,74.333056
+node,5255424742,Cardiology Department,hospital,,31.497446,74.26345
+node,5260103794,City Hospital,hospital,,31.586867,74.346845
+node,4912575644,Dr.A.Q Khan Hospital,hospital,,31.597813,74.310506
+node,5128786721,Australian Fertility Centre,doctors,,31.497924,74.323505
+node,4912575660,Al-Sami Clinic,clinic,,31.597244,74.306711
+node,5255424745,Prime Care Hospital,hospital,,31.493736,74.37541
+node,5255279608,Services Hospital,hospital,true,31.541003,74.332474
+node,5260103785,Rashida Hospital,hospital,,31.552167,74.362439
+node,5254181753,Lady Wellingdon Hospital,hospital,,31.588027,74.307116
+node,4588859389,Al Ehsan Eye Hospital,hospital,,31.567052,74.381072
+node,4909438521,Homeopathic Clinic,doctors,,31.454204,74.213826
+node,3940075845,"Basic Health Unit (BHU), Mahalla, Lahore",hospital,,31.52586,74.54368
+node,4506559191,Rahmatullah Eye Hospital,clinic,,31.456449,74.320845
+node,4402013789,Haq Hospital,hospital,,31.561651,74.299371
+node,4565734992,Doctors Hospital,hospital,,31.479446,74.280304
+node,5259837120,Kalsoom Surgical Hospital,hospital,,31.615592,74.272415
+node,4238874490,Idrees Poly Clinic,clinic,,31.525877,74.320433
+node,5259958806,Lahore Speciality Hospital,hospital,,31.494118,74.311853
+node,5259654966,Shaukat Khanum Lab,clinic,,31.50182,74.363298
+node,5255562364,Tariq Hospital,hospital,,31.585474,74.336197
+node,2401670628,Sir Ganga Ram Hospital,hospital,,31.554273,74.321615
+node,5510293622,Hi-Care Pharmacy,pharmacy,,31.377875,74.174685
+node,4377018919,,clinic,,31.473886,74.259061
+node,5255461648,TB Hospital,hospital,,31.580794,74.299707
+node,5259654960,Mussarat Razzaq Hospital,hospital,,31.58212,74.376723
+node,5259747061,Punjab Institute of Mental Health,hospital,,31.535197,74.334801
+node,5255562361,Cantonment General Hospital,hospital,,31.546761,74.382186
+node,1715932815,Fazal Din Pharmacy,pharmacy,,31.467526,74.316518
+node,5785061913,Hani Homeopathic Clini,,,31.581377,74.363938
+node,5254181749,Sheikh Zayed Hospital,hospital,,31.508367,74.30769
+node,4374615492,Wilcare Clinic,clinic,,31.484825,74.306077
+node,4469615089,Dr. Shahzad Anwar Acupuncturist & Pain Management Consultant,clinic,,31.437897,74.288091
+node,5260103790,Noor Hospital,hospital,,31.424544,74.357298
+node,4916641155,Bokhari Labs Allergy Centre,hospital,,31.482243,74.297961
+node,5255279614,Zahida welfare Hospital,hospital,,31.577161,74.380856
+node,5260103793,Badar Medical Complex,hospital,true,31.559244,74.312585
+node,5255279603,Hameed Latif Hospital,hospital,,31.511867,74.327565
+node,4427363549,Fazal Din Pharmacy,pharmacy,,31.387154,74.189999
+node,4773446736,Dr Khawaja Ahad Hospital,hospital,,31.461722,74.309931
+node,5259838822,Rahim Hospital,hospital,,31.561906,74.302872
+node,5965062506,Dukes & Dukes Pharmacy,pharmacy,,31.435739,74.215697
+node,5259654963,Singapore Medical Centre,hospital,true,31.516858,74.293732
+node,5082508321,Al shifa medical centre,clinic,,31.465283,74.213766
+node,2405855921,Zarrar Shaheed Trust hospital,hospital,,31.53244,74.437641
+node,4910585745,Govt. Maternity Hospital,hospital,,31.626347,74.29638
+node,5259958807,Mother Care Center,hospital,,31.562433,74.344483
+node,4974663321,Bajwa Hospital,hospital,,31.518144,74.285926
+node,4912291845,Alle Fatima Hospital,hospital,,31.596325,74.300319
+node,674141730,Social Security Hospital,hospital,,31.49678,74.263181
+node,4922303321,dr. waseem,doctors,,31.528293,74.291668
+node,5260103786,Hamza Medical Complex,hospital,,31.552595,74.361865
+node,4912291865,New Mahmood Pharmacy,pharmacy,,31.588135,74.306376
+node,2050912811,Eye Diagnostics,hospital,false,31.506411,74.311952
+node,4508861251,Good Hope Clinic,clinic,,31.553328,74.380654
+node,4916641139,Kalim Medical Center,clinic,,31.486887,74.305032
+node,4910219626,Usman Meical Store,pharmacy,,31.618045,74.289431
+node,4238888891,????? ???????,pharmacy,,31.524764,74.318083
+node,5260103795,Faran Hospital,hospital,,31.566729,74.290924
+node,5259838823,Haq Orthopedic Hospital,hospital,,31.561931,74.300678
+node,4916641154,Clinix Pharmacy,pharmacy,,31.48301,74.298038
+node,4910219498,Pakistan Medical Store,pharmacy,,31.627008,74.288226
+node,3237660889,Ittefaq Hospital,hospital,,31.475665,74.337509
+node,4916641136,Sarwat Anwer Medical Complex,clinic,,31.494574,74.312236
+node,5254181751,Doctors Institute of Medical Sciences,hospital,,31.510849,74.306374
+node,5253925861,Al Shafi Hospital,hospital,true,31.517206,74.293303
+node,5255279609,Lahore Medical Complex,hospital,true,31.542194,74.33143
+node,5510293822,Life Hospital,hospital,,31.380119,74.169586
+node,5254181761,O M C Hospital,hospital,,31.536591,74.338909
+node,4945573325,Bhai Bhai Medical Store,pharmacy,,31.551653,74.36272
+node,4914789561,Green + Pharmacie,pharmacy,,31.573304,74.299143
+node,4724744993,wheelchair maker,pharmacy,,31.565909,74.389791
+node,4233658689,Dr Imran Wahees.,doctors,,31.54692,74.304833
+node,4910219624,Pharmagen Pharmacy,pharmacy,,31.619679,74.28971
+node,5273489542,Shaukat Khanum Laboratory,clinic,,31.487508,74.380823
+node,5255673577,IOM Health Assessment Center,hospital,,31.501405,74.342553
+node,5255461644,Bismillah Hospital,hospital,,31.556674,74.316442
+node,4916785710,Al-Nasar Lab,pharmacy,,31.47532,74.302083
+node,5844819918,Department of Psychiatry,hospital,,31.569642,74.317681
+node,1357553184,,pharmacy,,31.469778,74.299111
+node,5259747066,Chaudhry Rehmat Ali Memorial Hospital,hospital,,31.449808,74.307603
+node,5254181756,Ghulab Devi Chest Hospital,hospital,,31.4825,74.342215
+node,6087117985,Dr. Mehmood Ali Malik,clinic,,31.512598,74.317386
+node,5255745909,Madina Eye Hospital,hospital,,31.588066,74.402797
+node,5566707624,Sherwani Dental Associates,dentist,,31.49155,74.33062
+node,4910219502,Secretariat Punjab Social Security Hospital,hospital,,31.624663,74.288638
+node,5016859021,LRBT Eye Hospital,hospital,,31.476245,74.244126
+node,4399541791,Rasheed Hospital,hospital,true,31.500376,74.319231
+node,5276934828,Rana Laser Ent Centre,hospital,,31.536489,74.339028
+node,4912291881,Matab ul Imran,pharmacy,,31.585236,74.306564
+node,4584243791,Nadeem Medical store,pharmacy,,31.552383,74.31931
+node,6127533767,Naseem Pharmacy,pharmacy,,31.59255,74.379292
+node,6379726932,Fawaz Dental Surgery,dentist,,31.554517,74.299225
+node,4912291879,PAK Dawakhana,pharmacy,,31.585596,74.306578
+node,5259958808,Bahria International Hospital,hospital,true,31.387698,74.187657
+node,4577468092,,dentist,,31.499892,74.376818
+node,5965062507,Rite Aid,pharmacy,,31.435158,74.215536
+node,2953146415,Fazal Din & Sons,pharmacy,,31.562994,74.316685
+node,5260103796,Mayo Hospital,hospital,,31.572885,74.314772
+node,5259654969,Geo Hospital,hospital,true,31.48002,74.42296
+node,4910219494,Iqbal Medical Store,pharmacy,,31.628186,74.287999
+node,6542145885,Sherwani Dental Associates,dentist,,31.49161,74.330499
+node,5254181759,Mid City Hospital,hospital,,31.537601,74.337364
+node,5510293626,Animal Hospital,hospital,,31.375824,74.170782
+node,4945580523,Hameed Medical Pharmacy,pharmacy,,31.551934,74.362772
+node,1749449953,Fazal Din Pharmacy,pharmacy,,31.523779,74.346551
+node,4920146640,Al-Rehman Hospital,hospital,,31.491196,74.33736
+node,271076822,,dentist,,31.47453,74.394138
+node,5251896802,Al-Khair Homeopathic Clinic & Medical Store,clinic,,31.484854,74.40882
+node,5628170922,Punjab Pharmacy,pharmacy,,31.442207,74.276702
+node,1750454167,Medical Center,hospital,,31.518625,74.348579
+node,4648941790,Hearing Clinic,clinic,,31.506367,74.350388
+node,5255279602,Lahore General Hospital,hospital,,31.454571,74.351161
+node,5255279615,Arif Children Hospital,hospital,,31.577768,74.381393
+node,5142485922,Dr Amir Homeopathic Clinic,clinic,,31.493747,74.41767
+node,5276934827,Mian Medical Complex,hospital,,31.535014,74.339978
+node,5273631734,Cairns Railway Hospital,hospital,true,31.569872,74.33849
+node,5259654967,Lahore Health Care,clinic,,31.501819,74.363465
+node,5259837118,Union Hospital,hospital,,31.44674,74.269305
+node,271284373,,clinic,,31.485592,74.39469
+node,4427527439,Punjab Pharmacy,pharmacy,,31.383201,74.168671
+node,1749449952,Guardian,pharmacy,,31.523759,74.346411
+node,5251896791,"Defence Skin, Laser & Cosmetology Clinic",hospital,,31.484128,74.408014
+node,4910219491,Bajwa Hospital,hospital,,31.630334,74.287488
+node,5259958804,Rasheed Hospital,hospital,,31.557094,74.323631
+node,5260103787,Al Shifa Hospital,hospital,,31.462027,74.244853
+node,4584231892,Medic Pharmacy,pharmacy,,31.530511,74.311965
+node,4963317421,Family Hospital,hospital,,31.561003,74.312619
+node,5255279610,Diabetic's Institute of Pakistan,hospital,,31.542482,74.332975
+node,5259958811,PAF Hospital,hospital,true,31.518104,74.38543
+node,5255465170,Avicenna Hospital,hospital,,31.433765,74.467683
+node,5844819916,Centre for Nuclear Medicine,hospital,,31.570421,74.316955
+node,5259838824,Shalamar Hospital,hospital,true,31.575214,74.379508
+node,4670905889,Ali Pharmacy,pharmacy,,31.520423,74.270515
+node,2950127456,Sharif Medical Hospital,hospital,,31.33589,74.198497
+node,4469615189,Dr. Nighat Tahira Consultant Acupuncturist,clinic,,31.499935,74.319051
+node,5255424740,CMH Lahore,hospital,true,31.539165,74.371175
+node,4490199294,Hijama Medication & Cupping Therapy,clinic,,31.455753,74.376557
+node,4387255592,Alnoor Clinical Laboratory,clinic,,31.534592,74.328401
+node,5016859022,Mughal eye hospital,hospital,,31.472039,74.261058
+node,5489470742,Abid Medical Store,pharmacy,,31.528326,74.325086
+node,5259838825,Shadman General Hospital,hospital,,31.533759,74.328435
+node,5255461641,Lahore Psychiatric Hospital,hospital,,31.537121,74.290502
+node,4552343394,ali hospital shalimar road,hospital,,31.572683,74.381157
+node,4238889189,Naz Hospital,hospital,,31.539465,74.31977
+node,5255424737,Aadil Hospital,hospital,,31.489214,74.379798
+node,4252687315,Abdul rahman home,clinic,,31.46872,74.283634
+node,2448144940,Hamza Hospital,hospital,true,31.540828,74.313884
+node,5254181762,Punjab Medical Center,hospital,,31.534408,74.34481
+node,5251896811,Farzana Clinic,clinic,,31.486057,74.414368
+node,5267410879,Mall of Health Pharmacy,pharmacy,,31.548096,74.357107

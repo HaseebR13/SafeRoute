@@ -1,0 +1,5 @@
+data/raw/geography/*.graphml filter=lfs diff=lfs merge=lfs -text
+data/raw/geography/*.gpkg filter=lfs diff=lfs merge=lfs -text
+data/raw/geography/roads_raw.csv filter=lfs diff=lfs merge=lfs -text
+data/raw/supplied_category_exports/Road_Network_Edges.csv filter=lfs diff=lfs merge=lfs -text
+*.pkt binary
