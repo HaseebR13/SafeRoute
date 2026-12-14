@@ -1,0 +1,5 @@
+# Upgrade backups written by `python database/setup.py upgrade` (MySQL).
+# They contain real workspace data, so they stay out of Git.
+*
+!.gitignore
+!README.md
